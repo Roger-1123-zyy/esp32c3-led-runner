@@ -73,6 +73,17 @@ arduino-cli core install esp32:esp32
 arduino-cli compile --fqbn esp32:esp32:esp32c3 firmware/led_runner
 ```
 
+### 方式三：PlatformIO（可选，适合没有装 IDE 的机器）
+
+仓库根目录已带 `platformio.ini`，装好 PlatformIO Core 后一条命令即可编译：
+
+```powershell
+pio run -e esp32c3              # 编译
+pio run -e esp32c3 -t upload    # 烧录（需接板子）
+```
+
+首次运行会自动下载 espressif32 平台与工具链，构建目录 `.pio/` 已加入 `.gitignore`。
+
 ## 7. 烧录与运行
 
 1. 用 USB-C 线连接开发板与电脑，确认设备管理器中出现串口；

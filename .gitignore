@@ -1,4 +1,5 @@
-# Arduino / arduino-cli 构建输出
+# Arduino / arduino-cli / PlatformIO 构建输出
+.pio/
 build/
 .build/
 *.elf
