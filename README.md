@@ -19,7 +19,7 @@
 | 版本 | 功能 |
 | --- | --- |
 | v0.1.0（默认分支） | 六路流水，6 s 一圈，每颗灯亮 1 s |
-| v0.2.0（后续） | 按键调速：6 s → 3 s → 1.5 s → 6 s 循环，串口打印当前档位与按键次数 |
+| v0.2.0（本次） | 按键调速：6 s → 3 s → 1.5 s → 6 s 循环，串口打印当前档位与按键次数 |
 
 ## 3. 目录结构
 
@@ -51,7 +51,7 @@ esp32c3-led-runner/
 | 开发板 | ESP32C3 Dev Module（4 MB Flash） |
 | Arduino IDE | 2.3.x（本文按 2.3.4 验证） |
 | 命令行工具 | arduino-cli 1.x |
-| 板卡支持包 | esp32 by Espressif 3.x |
+| 板卡支持包 | esp32 by Espressif（2.0.14 已编译验证，3.x 兼容） |
 | 串口监视器 | 115200 bps |
 
 ## 6. 安装与编译
@@ -81,6 +81,20 @@ arduino-cli compile --fqbn esp32:esp32:esp32c3 firmware/led_runner
 4. 烧录完成后板子自动复位，六颗 LED 依次点亮，6 秒完成一轮；
 5. 打开串口监视器（115200 bps）可看到启动日志。
 
+> **串口没有输出时**：Arduino IDE 中把开发板设置里的 **USB CDC On Boot** 改为 **Enabled** 再重新上传；arduino-cli 上传时加
+> `--board-options CDCOnBoot=cdc`。默认设置下 `Serial` 走的是 GPIO20 / GPIO21 的 UART0，不会从 USB-C 口输出。
+
+### 串口日志示例
+
+```
+[INFO] boot: leds=6 cycle=6000ms speed=1
+[KEY ] speed=2 cycle=3000ms presses=1
+[KEY ] speed=3 cycle=1500ms presses=2
+[KEY ] speed=1 cycle=6000ms presses=3
+```
+
+按一次键切换一档，`presses` 随有效按键累加；按住不放只算一次。
+
 ## 8. Git 与 GitHub
 
 - **Git**：安装在本地、负责记录文件每一次变化的版本控制工具，离线可用；
@@ -93,6 +107,6 @@ arduino-cli compile --fqbn esp32:esp32:esp32c3 firmware/led_runner
 
 ## 9. 已知限制
 
-- v0.1.0 没有按键调速，按键功能在 v0.2.0 加入；
+- 第二个按键（KEY2）尚未启用，留给 v0.3.0 做暂停 / 复位；
 - 只支持固定六路，路数写死在 `LED_PINS` 数组里，改路数需重新编译；
 - 未包含外壳与电源管理，长时间运行建议用 5 V 稳压电源供电。
